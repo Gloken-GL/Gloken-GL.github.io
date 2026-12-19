@@ -3,23 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon blog</title>
+<title>Gloken-GL – Livres, textes et créations</title>
+<meta name="description" content="Le blog de Gloken-GL : livres à télécharger, créations à acheter et articles.">
+<meta name="theme-color" content="#0f5c7a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📖%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;max-width:640px;margin:0 auto;padding:20px;line-height:1.6;background:#fafafa;color:#222}
-h1{margin-bottom:0}
-.sub{color:#666;margin-top:4px}
-article{background:#fff;padding:16px;margin:16px 0;border-radius:10px;box-shadow:0 1px 4px #0002}
-footer{color:#888;font-size:14px;text-align:center;margin-top:40px}
+:root{
+  --bg:#f5f6f4; --ink:#18222b; --muted:#5b6770; --line:#d9dedb;
+  --accent:#0f5c7a; --accent-ink:#ffffff;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10171d; --ink:#e9eef1; --muted:#9aa8b1; --line:#2a3640; --accent:#6fbad6; --accent-ink:#0b1318}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.65}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 48px}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* En-tête */
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--sans);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--sans);font-weight:500;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--accent)}
+
+/* Introduction */
+.hero{padding:56px 0 8px}
+h1{font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 26px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:.75em 1.25em;border-radius:6px;border:1.5px solid var(--accent);font-family:var(--sans);font-weight:600;font-size:.95rem;line-height:1.2;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{opacity:.88}
+
+/* Sections */
+section{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:12px}
+h2{font-size:1.6rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.intro{color:var(--muted);margin:0 0 8px;font-size:.98rem}
+
+/* Livres et produits */
+.book{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.book:last-child{border-bottom:0}
+.cover{aspect-ratio:2/3;background:var(--c,#0f5c7a);color:#fff;padding:10px 9px 10px 14px;display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 6px 6px 2px;box-shadow:inset 5px 0 0 rgba(0,0,0,.28)}
+.cover b{font-size:.82rem;line-height:1.15}
+.cover i{font-size:.62rem;font-style:normal;opacity:.85}
+.book h3{font-size:1.2rem;line-height:1.25;margin:0 0 4px}
+.book p{margin:0 0 14px;font-size:.98rem;color:var(--muted)}
+.price{font-family:var(--sans);font-weight:600;color:var(--ink)}
+
+/* Articles */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-size:1.4rem;line-height:1;color:var(--accent)}
+details[open] summary::after{content:"–"}
+.t{font-weight:600;font-size:1.15rem;line-height:1.3}
+.d{display:block;font-family:var(--sans);font-size:.85rem;color:var(--muted);font-weight:500;margin-top:2px}
+details p{margin:14px 0 0}
+
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-family:var(--sans)}
 </style>
 </head>
 <body>
-<h1>Mon blog</h1>
-<p class="sub">Bienvenue sur mon blog personnel</p>
-<article>
-<h2>Mon premier article</h2>
-<small>19 décembre 2026</small>
-<p>Voici mon tout premier article. Je lance mon blog aujourd'hui !</p>
-</article>
-<footer>© 2026 Gloken-GL</footer>
+<div class="wrap">
+
+<header>
+  <a class="logo" href="#">Gloken-GL</a>
+  <nav aria-label="Navigation principale">
+    <a href="#livres">Livres</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#articles">Articles</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- MODIFIEZ : votre titre et votre présentation -->
+<div class="hero">
+  <h1>Mes livres, mes textes et mes créations.</h1>
+  <p class="lead">Je publie ici mes livres, des fichiers à télécharger gratuitement et quelques créations à acheter.</p>
+  <div class="actions">
+    <a class="btn primary" href="#livres">Voir les livres</a>
+    <a class="btn ghost" href="#articles">Lire les articles</a>
+  </div>
+</div>
+
+<!-- LIVRES GRATUITS
+     Pour ajouter un livre : copiez un bloc <div class="book"> ... </div> jusqu'à sa fin et collez-le juste en dessous.
+     Le fichier PDF doit être téléversé dans le dépôt avec exactement le même nom que dans href. -->
+<section id="livres">
+  <h2>Livres à télécharger</h2>
+  <p class="intro">Gratuits, au format PDF.</p>
+
+  <!-- MODIFIEZ : titre, description, couleur (--c) et nom du fichier PDF -->
+  <div class="book">
+    <div class="cover" style="--c:#0f5c7a" aria-hidden="true"><b>Titre du livre 1</b><i>Gloken-GL</i></div>
+    <div>
+      <h3>Titre du livre 1</h3>
+      <p>Une ou deux phrases pour dire de quoi parle ce livre.</p>
+      <a class="btn primary" href="livre-1.pdf" download>Télécharger le PDF</a>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="cover" style="--c:#7a2e3b" aria-hidden="true"><b>Titre du livre 2</b><i>Gloken-GL</i></div>
+    <div>
+      <h3>Titre du livre 2</h3>
+      <p>Une ou deux phrases pour dire de quoi parle ce livre.</p>
+      <a class="btn primary" href="livre-2.pdf" download>Télécharger le PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOUTIQUE
+     Les produits payants ne sont PAS stockés ici : le bouton Acheter renvoie vers votre page
+     sur Payhip, Gumroad ou Ko-fi, qui gère le paiement et la livraison du fichier.
+     MODIFIEZ : remplacez chaque href par le lien de votre produit. -->
+<section id="boutique">
+  <h2>Boutique</h2>
+  <p class="intro">Le paiement se fait sur une page sécurisée, en dehors de ce site.</p>
+
+  <div class="book">
+    <div class="cover" style="--c:#3c4a2f" aria-hidden="true"><b>Titre du produit 1</b><i>Gloken-GL</i></div>
+    <div>
+      <h3>Titre du produit 1</h3>
+      <p>Décrivez ce que la personne reçoit après son achat.</p>
+      <a class="btn primary" href="https://payhip.com" target="_blank" rel="noopener">Acheter</a>
+      <span class="price">&nbsp;5&nbsp;€</span>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="cover" style="--c:#4b3b6b" aria-hidden="true"><b>Titre du produit 2</b><i>Gloken-GL</i></div>
+    <div>
+      <h3>Titre du produit 2</h3>
+      <p>Décrivez ce que la personne reçoit après son achat.</p>
+      <a class="btn primary" href="https://payhip.com" target="_blank" rel="noopener">Acheter</a>
+      <span class="price">&nbsp;10&nbsp;€</span>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES
+     Pour ajouter un article : copiez un bloc <details> ... </details> et collez-le AU-DESSUS du premier
+     (le plus récent doit rester en haut). -->
+<section id="articles">
+  <h2>Articles</h2>
+
+  <details open>
+    <summary>
+      <span><span class="t">Mon premier article</span><span class="d">19 décembre 2026</span></span>
+    </summary>
+    <p>Voici mon tout premier article. Je lance mon blog aujourd’hui&nbsp;!</p>
+    <p>Je vais y publier mes livres, partager des fichiers et présenter mes créations.</p>
+  </details>
+</section>
+
+<!-- MODIFIEZ : remplacez l'adresse e-mail -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Une question ou une commande particulière&nbsp;? Écrivez-moi à <a href="mailto:votre@email.com">votre@email.com</a>.</p>
+</section>
+
+</main>
+
+<footer>© 2026 Gloken-GL. Tous droits réservés.</footer>
+
+</div>
 </body>
 </html>
